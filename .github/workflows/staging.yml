@@ -1,0 +1,29 @@
+name: Backup staging
+on:
+  workflow_dispatch:
+    inputs:
+      revision:
+        description: Full reviewed first-parent main commit (defaults to dispatch commit)
+        type: string
+      minutes:
+        description: Minutes after recovery, shortened if needed for cleanup (1 to 300)
+        type: number
+        default: 300
+      command:
+        description: Public ID of the homelab command that started this run
+        type: string
+        default: ""
+permissions:
+  contents: read
+  id-token: write
+jobs:
+  homelab:
+    name: homelab
+    uses: Skarian/homelab/.github/workflows/staging.yml@d363090f9daa7d5be1d2630a1e46611f7e8f942d
+    with:
+      revision: ${{ inputs.revision }}
+      minutes: ${{ fromJSON(inputs.minutes || '300') }}
+      command: ${{ inputs.command }}
+    secrets:
+      STAGING_VAULT_TOKEN: ${{ secrets.STAGING_VAULT_TOKEN }}
+      STAGING_DENIED_FILE: ${{ secrets.STAGING_DENIED_FILE }}

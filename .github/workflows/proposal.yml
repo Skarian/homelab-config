@@ -1,0 +1,16 @@
+name: VM proposal
+on:
+  pull_request:
+    branches:
+      - main
+    paths:
+      - hosts.json
+      - terraform/**
+      - config/**
+      - .github/workflows/**
+permissions:
+  contents: read
+jobs:
+  homelab:
+    name: homelab
+    uses: Skarian/homelab/.github/workflows/proposal.yml@d363090f9daa7d5be1d2630a1e46611f7e8f942d

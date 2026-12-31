@@ -1,0 +1,22 @@
+name: Enrollment
+run-name: ${{ inputs.receipt && format('Enrollment ISO {0}', inputs.receipt) || '' }}
+on:
+  workflow_dispatch:
+    inputs:
+      receipt:
+        description: Public attempt ID from homelab preflight
+        type: string
+      command:
+        description: Public ID of the homelab command that started this run
+        type: string
+        default: ""
+permissions:
+  contents: write
+  actions: read
+jobs:
+  homelab:
+    name: homelab
+    uses: Skarian/homelab/.github/workflows/enrollment.yml@d363090f9daa7d5be1d2630a1e46611f7e8f942d
+    with:
+      receipt: ${{ inputs.receipt }}
+      command: ${{ inputs.command }}

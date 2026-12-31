@@ -1,0 +1,22 @@
+name: Maintenance review
+on:
+  schedule:
+    - cron: 37 16 1 * *
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: Update the rolling issue and record the review in private monitoring
+        type: boolean
+        default: false
+permissions:
+  contents: read
+  issues: write
+jobs:
+  homelab:
+    name: homelab
+    uses: Skarian/homelab/.github/workflows/maintenance.yml@d363090f9daa7d5be1d2630a1e46611f7e8f942d
+    if: ${{ github.event_name != 'schedule' || vars.LAB_ENABLED == 'true' }}
+    with:
+      publish: ${{ inputs.publish || false }}
+    secrets:
+      OP_SERVICE_ACCOUNT_TOKEN: ${{ secrets.OP_SERVICE_ACCOUNT_TOKEN }}
