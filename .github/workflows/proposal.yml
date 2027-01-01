@@ -13,4 +13,4 @@ permissions:
 jobs:
   homelab:
     name: homelab
-    uses: Skarian/homelab/.github/workflows/proposal.yml@d363090f9daa7d5be1d2630a1e46611f7e8f942d
+    uses: Skarian/homelab/.github/workflows/proposal.yml@7b487bb26c8c323dce9d1f2354b707fb2be0598d
