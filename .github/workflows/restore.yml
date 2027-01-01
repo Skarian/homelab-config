@@ -16,7 +16,7 @@ permissions:
 jobs:
   homelab:
     name: homelab
-    uses: Skarian/homelab/.github/workflows/restore.yml@7b487bb26c8c323dce9d1f2354b707fb2be0598d
+    uses: Skarian/homelab/.github/workflows/restore.yml@134636c2b975fdd69f7ec3ffe8954e2faa66d8a5
     with:
       request: ${{ inputs.request }}
       command: ${{ inputs.command }}
