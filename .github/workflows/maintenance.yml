@@ -14,7 +14,7 @@ permissions:
 jobs:
   homelab:
     name: homelab
-    uses: Skarian/homelab/.github/workflows/maintenance.yml@d363090f9daa7d5be1d2630a1e46611f7e8f942d
+    uses: Skarian/homelab/.github/workflows/maintenance.yml@7b487bb26c8c323dce9d1f2354b707fb2be0598d
     if: ${{ github.event_name != 'schedule' || vars.LAB_ENABLED == 'true' }}
     with:
       publish: ${{ inputs.publish || false }}
