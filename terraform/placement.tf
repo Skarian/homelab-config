@@ -2,6 +2,6 @@
 locals {
   placement = {
     management = "trial01"
-    backup     = null
+    backup     = "trial01"
   }
 }
