@@ -1,7 +1,7 @@
 # Assign each appliance to a host from hosts.json. Null leaves it unplaced.
 locals {
   placement = {
-    management = null
+    management = "trial01"
     backup     = null
   }
 }
